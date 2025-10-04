@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CycleCare - Period Tracking App</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-calendar-alt"></i> CycleCare</h1>
+            <p>Your personal period tracking companion</p>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="#" class="active" data-page="dashboard">Dashboard</a></li>
+                <li><a href="#" data-page="calendar">Calendar</a></li>
+                <li><a href="#" data-page="remedies">Remedies</a></li>
+                <li><a href="#" data-page="settings">Settings</a></li>
+            </ul>
+        </nav>
+
+        <main>
+            <!-- Dashboard Page -->
+            <section id="dashboard" class="page active">
+                <div class="dashboard-header">
+                    <h2>Your Cycle Dashboard</h2>
+                    <div class="cycle-status">
+                        <div class="status-card">
+                            <h3>Current Phase</h3>
+                            <p id="current-phase">Loading...</p>
+                        </div>
+                        <div class="status-card">
+                            <h3>Next Period</h3>
+                            <p id="next-period">Loading...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+                    <button id="log-period" class="btn primary"><i class="fas fa-plus"></i> Log Period</button>
+                    <button id="view-reminders" class="btn secondary"><i class="fas fa-bell"></i> Reminders</button>
+                </div>
+
+                <div class="cycle-insights">
+                    <h3>Cycle Insights</h3>
+                    <div class="insights-container">
+                        <div class="insight-card">
+                            <h4>Average Cycle Length</h4>
+                            <p id="avg-cycle">-- days</p>
+                        </div>
+                        <div class="insight-card">
+                            <h4>Average Period Length</h4>
+                            <p id="avg-period">-- days</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Calendar Page -->
+            <section id="calendar" class="page">
+                <h2>Period Calendar</h2>
+                <div class="calendar-controls">
+                    <button id="prev-month" class="btn secondary"><i class="fas fa-chevron-left"></i></button>
+                    <h3 id="current-month">Month Year</h3>
+                    <button id="next-month" class="btn secondary"><i class="fas fa-chevron-right"></i></button>
+                </div>
+                <div class="calendar-container">
+                    <div class="weekdays">
+                        <div>Sun</div>
+                        <div>Mon</div>
+                        <div>Tue</div>
+                        <div>Wed</div>
+                        <div>Thu</div>
+                        <div>Fri</div>
+                        <div>Sat</div>
+                    </div>
+                    <div id="calendar-days" class="days">
+                        <!-- Calendar days will be generated here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Remedies Page -->
+            <section id="remedies" class="page">
+                <h2>Period Pain Remedies</h2>
+                <div class="remedies-container">
+                    <div class="remedy-card">
+                        <div class="remedy-icon"><i class="fas fa-hot-tub"></i></div>
+                        <h3>Heat Therapy</h3>
+                        <p>Apply a hot water bottle or heating pad to your lower abdomen or back to help relax the muscles and reduce pain.</p>
+                    </div>
+                    <div class="remedy-card">
+                        <div class="remedy-icon"><i class="fas fa-walking"></i></div>
+                        <h3>Light Exercise</h3>
+                        <p>Gentle exercise like walking, yoga, or stretching can help increase blood flow and reduce cramping.</p>
+                    </div>
+                    <div class="remedy-card">
+                        <div class="remedy-icon"><i class="fas fa-mug-hot"></i></div>
+                        <h3>Herbal Teas</h3>
+                        <p>Chamomile, ginger, or peppermint tea can help reduce inflammation and soothe cramps.</p>
+                    </div>
+                    <div class="remedy-card">
+                        <div class="remedy-icon"><i class="fas fa-spa"></i></div>
+                        <h3>Massage</h3>
+                        <p>Gently massage your lower abdomen in a circular motion with essential oils like lavender or clary sage.</p>
+                    </div>
+                    <div class="remedy-card">
+                        <div class="remedy-icon"><i class="fas fa-apple-alt"></i></div>
+                        <h3>Diet Adjustments</h3>
+                        <p>Reduce salt, sugar, caffeine, and alcohol. Increase foods rich in calcium, magnesium, and omega-3 fatty acids.</p>
+                    </div>
+                    <div class="remedy-card">
+                        <div class="remedy-icon"><i class="fas fa-bed"></i></div>
+                        <h3>Adequate Rest</h3>
+                        <p>Ensure you get enough sleep and rest during your period to help your body recover.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Page -->
+            <section id="settings" class="page">
+                <h2>Settings</h2>
+                <div class="settings-container">
+                    <div class="settings-group">
+                        <h3>Cycle Information</h3>
+                        <div class="setting-item">
+                            <label for="cycle-length">Average Cycle Length (days)</label>
+                            <input type="number" id="cycle-length" min="21" max="45" value="28">
+                        </div>
+                        <div class="setting-item">
+                            <label for="period-length">Average Period Length (days)</label>
+                            <input type="number" id="period-length" min="1" max="10" value="5">
+                        </div>
+                    </div>
+
+                    <div class="settings-group">
+                        <h3>Notifications</h3>
+                        <div class="setting-item">
+                            <label for="enable-notifications">Enable Notifications</label>
+                            <label class="switch">
+                                <input type="checkbox" id="enable-notifications" checked>
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <label for="notification-days">Days Before Period to Notify</label>
+                            <input type="number" id="notification-days" min="1" max="7" value="3">
+                        </div>
+                    </div>
+
+                    <div class="settings-group">
+                        <h3>Essentials Checklist</h3>
+                        <div class="checklist-items">
+                            <div class="checklist-item">
+                                <input type="checkbox" id="item-pads" checked>
+                                <label for="item-pads">Sanitary Pads</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="item-tampons">
+                                <label for="item-tampons">Tampons</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="item-cup">
+                                <label for="item-cup">Menstrual Cup</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="item-painkillers" checked>
+                                <label for="item-painkillers">Pain Medication</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="item-hotbag" checked>
+                                <label for="item-hotbag">Hot Water Bag</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="item-wipes">
+                                <label for="item-wipes">Wet Wipes</label>
+                            </div>
+                        </div>
+                        <div class="setting-item">
+                            <label for="custom-item">Add Custom Item</label>
+                            <div class="custom-item-input">
+                                <input type="text" id="custom-item" placeholder="Enter item name">
+                                <button id="add-custom-item" class="btn secondary"><i class="fas fa-plus"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button id="save-settings" class="btn primary">Save Settings</button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Modal for logging period -->
+        <div id="period-modal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Log Your Period</h2>
+                <div class="modal-form">
+                    <div class="form-group">
+                        <label for="period-start">Start Date</label>
+                        <input type="date" id="period-start">
+                    </div>
+                    <div class="form-group">
+                        <label for="period-flow">Flow Intensity</label>
+                        <select id="period-flow">
+                            <option value="light">Light</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="heavy">Heavy</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="period-symptoms">Symptoms (optional)</label>
+                        <div class="symptoms-container">
+                            <div class="symptom-item">
+                                <input type="checkbox" id="symptom-cramps">
+                                <label for="symptom-cramps">Cramps</label>
+                            </div>
+                            <div class="symptom-item">
+                                <input type="checkbox" id="symptom-headache">
+                                <label for="symptom-headache">Headache</label>
+                            </div>
+                            <div class="symptom-item">
+                                <input type="checkbox" id="symptom-bloating">
+                                <label for="symptom-bloating">Bloating</label>
+                            </div>
+                            <div class="symptom-item">
+                                <input type="checkbox" id="symptom-fatigue">
+                                <label for="symptom-fatigue">Fatigue</label>
+                            </div>
+                            <div class="symptom-item">
+                                <input type="checkbox" id="symptom-mood">
+                                <label for="symptom-mood">Mood Swings</label>
+                            </div>
+                        </div>
+                    </div>
+                    <button id="save-period" class="btn primary">Save</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notification Modal -->
+        <div id="notification-modal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Period Reminder</h2>
+                <p>Your period is expected to start in <span id="days-until">3</span> days.</p>
+                <h3>Don't forget to pack:</h3>
+                <ul id="essentials-list">
+                    <!-- Will be populated from settings -->
+                </ul>
+                <button id="dismiss-notification" class="btn primary">Got it!</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2023 CycleCare - Your personal period tracking companion</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

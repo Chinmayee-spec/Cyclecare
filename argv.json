@@ -1,0 +1,11 @@
+{
+  "locale": "en",
+
+	// Allows to disable crash reporting.
+	// Should restart the app if the value is changed.
+	"enable-crash-reporter": true,
+
+	// Unique id used for correlating crash reports sent from this instance.
+	// Do not edit this value.
+	"crash-reporter-id": "1a90b1b8-70d7-4230-8ba3-535ee8e701ef"
+}
